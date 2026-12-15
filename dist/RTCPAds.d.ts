@@ -22,12 +22,15 @@ export interface RTCPAdImageBaseProps {
     touchableProps?: TouchableOpacityProps;
 }
 export interface RTCPAdImageProps extends RTCPAdImageBaseProps {
-    zoneId: number;
-    onLoad?: (ad: RTCPAd) => void;
+    /** The zone id as the RTCP server knows it; apps usually read it from their env config as a string. */
+    zoneId: number | string;
+    /** Receives the ad as delivered by the server; type the parameter with your own ad type if you like. */
+    onLoad?: (ad: any) => void;
 }
-export interface RTCPAdsCarouselProps extends Partial<FlatListProps<RTCPAd>> {
-    zoneId: number;
-    onLoad?: (ads: RTCPAd[]) => void;
+export interface RTCPAdsCarouselProps extends Partial<FlatListProps<any>> {
+    /** The zone id as the RTCP server knows it; apps usually read it from their env config as a string. */
+    zoneId: number | string;
+    onLoad?: (ads: any[]) => void;
     styles?: AdStyles;
     /** Props passed to every `RTCPAdImageBase` of the carousel. */
     itemProps?: Partial<RTCPAdImageBaseProps>;
