@@ -167,7 +167,7 @@ class RTCPApi {
         return adData;
     }
 
-    async getAdForZone(zone_id: number): Promise<{}> {
+    async getAdForZone(zone_id: number | string): Promise<{}> {
         if (!zone_id) return {};
         try {
             this.log('Getting Ad image data from server for zone ' + zone_id);
@@ -183,7 +183,7 @@ class RTCPApi {
         }
     }
 
-    async getAllAdsForZone(zone_id: number): Promise<any[]> {
+    async getAllAdsForZone(zone_id: number | string): Promise<any[]> {
         if (!zone_id) return [];
         try {
             this.log('Getting Ad images data from server for zone ' + zone_id);
