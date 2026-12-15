@@ -1,49 +1,90 @@
-import { Component } from "react";
-import { Dimensions, FlatList, Linking, TouchableOpacity, View } from "react-native";
+import React, { Component } from "react";
+import {
+    Dimensions,
+    FlatList,
+    FlatListProps,
+    Linking,
+    NativeScrollEvent,
+    NativeSyntheticEvent,
+    StyleProp,
+    TouchableOpacity,
+    TouchableOpacityProps,
+    View,
+    ViewStyle,
+} from "react-native";
 import FastImage from '@d11/react-native-fast-image';
-import RTCPApi from "rtcp-react-native/RTCPApi";
-import RTCP from "./RTCP";
-
+import RTCPApi from "./RTCPApi.js";
+import RTCP from "./RTCP.js";
 import { adDefaultStyles } from "./styles";
 
-export class RTCPAdImage extends Component {
-    constructor(props) {
-        super(props);
-        this.state = { adJson: {} };
-    }
+/** One ad as delivered by the RTCP server (only the fields the components read are typed). */
+export interface RTCPAd {
+    bannerid?: string | number;
+    url?: string;
+    imageurl?: string;
+    width?: string | number;
+    height?: string | number;
+    [key: string]: any;
+}
+
+type AdStyles = { [key: string]: StyleProp<ViewStyle> | any };
+
+export interface RTCPAdImageBaseProps {
+    adJson?: RTCPAd;
+    styles?: AdStyles;
+    style?: any;
+    /** FastImage settings; `source.uri` is always taken from the ad. */
+    source?: Record<string, any>;
+    imageProps?: Record<string, any>;
+    touchableProps?: TouchableOpacityProps;
+}
+
+export interface RTCPAdImageProps extends RTCPAdImageBaseProps {
+    zoneId: number;
+    onLoad?: (ad: RTCPAd) => void;
+}
+
+export interface RTCPAdsCarouselProps extends Partial<FlatListProps<RTCPAd>> {
+    zoneId: number;
+    onLoad?: (ads: RTCPAd[]) => void;
+    styles?: AdStyles;
+    /** Props passed to every `RTCPAdImageBase` of the carousel. */
+    itemProps?: Partial<RTCPAdImageBaseProps>;
+    hideIndicatorDots?: boolean;
+}
+
+export class RTCPAdImage extends Component<RTCPAdImageProps, { adJson: RTCPAd }> {
+    state = { adJson: {} as RTCPAd };
 
     async componentDidMount() {
-        let adJson = await RTCPApi.getAdForZone(this.props.zoneId);
-        this.setState({ adJson: adJson });
+        const adJson = (await RTCPApi.getAdForZone(this.props.zoneId)) as RTCPAd;
+        this.setState({ adJson });
         this.props.onLoad?.(adJson);
     }
 
     render() {
         return (
             <RTCPAdImageBase
-                adJson = {this.state.adJson}
+                adJson={this.state.adJson}
                 {...this.props}
             />
         );
     }
 }
 
-export class RTCPAdsCarousel extends Component {
-    constructor(props) {
-        super(props);
-        this.state = {
-            adsJson: [],
-            currentSlide: 0
-        };
-    }
+export class RTCPAdsCarousel extends Component<RTCPAdsCarouselProps, { adsJson: RTCPAd[]; currentSlide: number }> {
+    state = {
+        adsJson: [] as RTCPAd[],
+        currentSlide: 0,
+    };
 
     async componentDidMount() {
-        let adsJson = await RTCPApi.getAllAdsForZone(this.props.zoneId);
-        this.setState({ adsJson: adsJson });
+        const adsJson = (await RTCPApi.getAllAdsForZone(this.props.zoneId)) as unknown as RTCPAd[];
+        this.setState({ adsJson });
         this.props.onLoad?.(adsJson);
     }
 
-    onScroll = (event) => {
+    onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
         const slideSize = event.nativeEvent.layoutMeasurement.width;
         const decimalIndex = event.nativeEvent.contentOffset.x / slideSize;
 
@@ -52,17 +93,17 @@ export class RTCPAdsCarousel extends Component {
         const swipedFarEnough = distance > 0.4;
 
         if (this.state.currentSlide !== roundIndex && !swipedFarEnough) {
-          this.setState({ currentSlide: roundIndex });
+            this.setState({ currentSlide: roundIndex });
         }
-    }
+    };
 
-    renderItem = ({item}) => (
+    renderItem = ({ item }: { item: RTCPAd }) => (
         <RTCPAdImageBase
             adJson={item}
             styles={this.props.styles}
             {...this.props.itemProps}
         />
-    )
+    );
 
     renderIndicatorDots = () => (
         <View style={[adDefaultStyles.indicatorContainer, this.props.styles?.indicatorContainer]}>
@@ -75,7 +116,7 @@ export class RTCPAdsCarousel extends Component {
                             : [adDefaultStyles.indicatorDotInactive, this.props.styles?.indicatorDotInactive])]} />
             ))}
         </View>
-    )
+    );
 
     render() {
         return (
@@ -83,7 +124,7 @@ export class RTCPAdsCarousel extends Component {
                 <FlatList
                     data={this.state.adsJson}
                     renderItem={this.renderItem}
-                    keyExtractor={(item) => item.bannerid}
+                    keyExtractor={(item) => String(item.bannerid)}
                     horizontal={true}
                     showsHorizontalScrollIndicator={false}
                     pagingEnabled
@@ -92,7 +133,7 @@ export class RTCPAdsCarousel extends Component {
                     snapToInterval={Dimensions.get('window').width}
                     onScroll={this.onScroll}
                     style={[adDefaultStyles.adsCarousel, this.props.styles?.adsCarousel]}
-                    {...this.props}
+                    {...(this.props as any)}
                 />
                 {!this.props.hideIndicatorDots && this.renderIndicatorDots()}
             </View>
@@ -100,23 +141,23 @@ export class RTCPAdsCarousel extends Component {
     }
 }
 
-export class RTCPAdImageBase extends Component {
-    async openUrl(url) {
-      try {
-          const can = await Linking.canOpenURL(url);
-          if (can) {
-              await Linking.openURL(url);
-          } else {
-              RTCP.log(`AdImage openUrl error: Cannot open URL ${url}`);
-          }
-      } catch (error) {
-          RTCP.log('AdImage openUrl error: ' + error.message);
-      }
-    };
+export class RTCPAdImageBase extends Component<RTCPAdImageBaseProps> {
+    async openUrl(url: string) {
+        try {
+            const can = await Linking.canOpenURL(url);
+            if (can) {
+                await Linking.openURL(url);
+            } else {
+                RTCP.log(`AdImage openUrl error: Cannot open URL ${url}`);
+            }
+        } catch (error) {
+            RTCP.log('AdImage openUrl error: ' + (error as Error).message);
+        }
+    }
 
     render() {
         // allow FastImage settings within 'source' from parent without overriding source.uri
-        const { source, ...props } = this.props
+        const { source, ...props } = this.props;
         return (
             <TouchableOpacity
                 onPress={() => this.openUrl(props.adJson?.url || '')}
