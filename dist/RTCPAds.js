@@ -3,7 +3,6 @@ import { Component } from "react";
 import { Dimensions, FlatList, Linking, TouchableOpacity, View, } from "react-native";
 import FastImage from '@d11/react-native-fast-image';
 import RTCPApi from "./RTCPApi.js";
-import RTCP from "./RTCP.js";
 import { adDefaultStyles } from "./styles";
 export class RTCPAdImage extends Component {
     state = { adJson: {} };
@@ -53,11 +52,11 @@ export class RTCPAdImageBase extends Component {
                 await Linking.openURL(url);
             }
             else {
-                RTCP.log(`AdImage openUrl error: Cannot open URL ${url}`);
+                RTCPApi.log(`AdImage openUrl error: Cannot open URL ${url}`);
             }
         }
         catch (error) {
-            RTCP.log('AdImage openUrl error: ' + error.message);
+            RTCPApi.log('AdImage openUrl error: ' + error.message);
         }
     }
     render() {
