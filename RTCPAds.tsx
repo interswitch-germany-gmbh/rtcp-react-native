@@ -14,7 +14,6 @@ import {
 } from "react-native";
 import FastImage from '@d11/react-native-fast-image';
 import RTCPApi from "./RTCPApi.js";
-import RTCP from "./RTCP.js";
 import { adDefaultStyles } from "./styles";
 
 /** One ad as delivered by the RTCP server (only the fields the components read are typed). */
@@ -152,10 +151,10 @@ export class RTCPAdImageBase extends Component<RTCPAdImageBaseProps> {
             if (can) {
                 await Linking.openURL(url);
             } else {
-                RTCP.log(`AdImage openUrl error: Cannot open URL ${url}`);
+                RTCPApi.log(`AdImage openUrl error: Cannot open URL ${url}`);
             }
         } catch (error) {
-            RTCP.log('AdImage openUrl error: ' + (error as Error).message);
+            RTCPApi.log('AdImage openUrl error: ' + (error as Error).message);
         }
     }
 
