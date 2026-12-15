@@ -69,10 +69,10 @@ This is a React Native module for integrating Push Notifications with Interswitc
 
   ```sh
   # using yarn
-  yarn add @react-native-firebase/app @react-native-firebase/messaging react-native-default-preference react-native-device-info
+  yarn add @react-native-firebase/app @react-native-firebase/messaging react-native-default-preference react-native-device-info @d11/react-native-fast-image react-native-safe-area-context react-native-swipe-list-view
 
   # using npm
-  npm install @react-native-firebase/app @react-native-firebase/messaging react-native-default-preference react-native-device-info
+  npm install @react-native-firebase/app @react-native-firebase/messaging react-native-default-preference react-native-device-info @d11/react-native-fast-image react-native-safe-area-context react-native-swipe-list-view
   ```
 
 - Set up your app for use with Google Firebase Cloud Messaging. See the [official documentation of the React Native Firebase SDK](https://rnfirebase.io) on how to do this.

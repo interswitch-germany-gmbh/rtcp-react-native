@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+* fix: ship the ads components. `RTCPAds` (`RTCPAdImage`, `RTCPAdsCarousel`, `RTCPAdImageBase`) was left as an old, unbuilt JavaScript file in the 3.0 rewrite, so it was missing from every 3.x package although the README documents `import ... from 'rtcp-react-native/RTCPAds'`. It is now TypeScript, built to `dist` and exported.
+* fix: declare `@d11/react-native-fast-image`, `react-native-safe-area-context` and `react-native-swipe-list-view` as peer dependencies. The inbox and ads components import them, so an app without them fails to bundle.
+
 ## 3.0.2 / 2026-09-14
 
 * fix(ios): include notifee iOS source files in package files pattern

@@ -1,6 +1,6 @@
 {
     "name": "rtcp-react-native",
-    "version": "3.0.0",
+    "version": "3.0.2",
     "description": "React Native module for integration with RTCP",
     "main": "dist/RTCP.js",
     "types": "dist/RTCP.d.ts",
@@ -14,8 +14,8 @@
         "notifee/android/src/main/**",
         "notifee/android/consumer-rules.pro",
         "notifee/android/schemas",
-        "notifee/ios/NotifeeCore/",
-        "notifee/packages/react-native/ios/RNNotifee/",
+        "notifee/ios/NotifeeCore/**",
+        "notifee/packages/react-native/ios/RNNotifee/**",
         "notifee/packages/react-native/android/src/main/**",
         "notifee/packages/react-native/android/proguard-rules.pro"
     ],
@@ -37,6 +37,11 @@
             "types": "./dist/RTCPInboxNotification.d.ts",
             "require": "./dist/RTCPInboxNotification.js",
             "import": "./dist/RTCPInboxNotification.js"
+        },
+        "./RTCPAds": {
+            "types": "./dist/RTCPAds.d.ts",
+            "require": "./dist/RTCPAds.js",
+            "import": "./dist/RTCPAds.js"
         }
     },
     "scripts": {
@@ -49,12 +54,15 @@
     "repository": "https://github.com/interswitch-germany-gmbh/rtcp-react-native",
     "license": "MIT",
     "peerDependencies": {
+        "@d11/react-native-fast-image": "*",
         "@react-native-firebase/app": ">= 17",
         "@react-native-firebase/messaging": ">= 17",
         "react": ">= 19",
         "react-native": ">= 0.80",
         "react-native-default-preference": ">= 1.4.4",
-        "react-native-device-info": ">= 12"
+        "react-native-device-info": ">= 12",
+        "react-native-safe-area-context": "*",
+        "react-native-swipe-list-view": "*"
     },
     "devDependencies": {
         "@d11/react-native-fast-image": "^8.13.0",
