@@ -20,7 +20,14 @@
 #import <UserNotifications/UserNotifications.h>
 #endif
 
+// Built as a framework (use_frameworks!) the quoted import below is not found: take the header from the framework this file is compiled into.
+#if __has_include(<RTCPNSE/NotifeeCore.h>)
+#import <RTCPNSE/NotifeeCore.h>
+#elif __has_include(<RTCP/NotifeeCore.h>)
+#import <RTCP/NotifeeCore.h>
+#else
 #import "NotifeeCore.h"
+#endif
 
 NS_ASSUME_NONNULL_BEGIN
 @interface NotifeeExtensionHelper : NSObject
