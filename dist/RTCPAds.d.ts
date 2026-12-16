@@ -1,6 +1,5 @@
 import { Component } from "react";
 import { FlatListProps, NativeScrollEvent, NativeSyntheticEvent, StyleProp, TouchableOpacityProps, ViewStyle } from "react-native";
-/** One ad as delivered by the RTCP server (only the fields the components read are typed). */
 export interface RTCPAd {
     bannerid?: string | number;
     url?: string;
@@ -22,13 +21,10 @@ export interface RTCPAdImageBaseProps {
     touchableProps?: TouchableOpacityProps;
 }
 export interface RTCPAdImageProps extends RTCPAdImageBaseProps {
-    /** The zone id as the RTCP server knows it; apps usually read it from their env config as a string. */
     zoneId: number | string;
-    /** Receives the ad as delivered by the server. */
     onLoad?: (ad: RTCPAd) => void;
 }
 export interface RTCPAdsCarouselProps extends Partial<FlatListProps<RTCPAd>> {
-    /** The zone id as the RTCP server knows it; apps usually read it from their env config as a string. */
     zoneId: number | string;
     onLoad?: (ads: RTCPAd[]) => void;
     styles?: AdStyles;

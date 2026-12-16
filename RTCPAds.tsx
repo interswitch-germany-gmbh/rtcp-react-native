@@ -16,7 +16,6 @@ import FastImage from '@d11/react-native-fast-image';
 import RTCPApi from "./RTCPApi.js";
 import { adDefaultStyles } from "./styles";
 
-/** One ad as delivered by the RTCP server (only the fields the components read are typed). */
 export interface RTCPAd {
     bannerid?: string | number;
     url?: string;
@@ -39,14 +38,11 @@ export interface RTCPAdImageBaseProps {
 }
 
 export interface RTCPAdImageProps extends RTCPAdImageBaseProps {
-    /** The zone id as the RTCP server knows it; apps usually read it from their env config as a string. */
     zoneId: number | string;
-    /** Receives the ad as delivered by the server. */
     onLoad?: (ad: RTCPAd) => void;
 }
 
 export interface RTCPAdsCarouselProps extends Partial<FlatListProps<RTCPAd>> {
-    /** The zone id as the RTCP server knows it; apps usually read it from their env config as a string. */
     zoneId: number | string;
     onLoad?: (ads: RTCPAd[]) => void;
     styles?: AdStyles;
