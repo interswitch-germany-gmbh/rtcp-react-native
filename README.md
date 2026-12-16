@@ -69,10 +69,22 @@ This is a React Native module for integrating Push Notifications with Interswitc
 
   ```sh
   # using yarn
-  yarn add @react-native-firebase/app @react-native-firebase/messaging react-native-default-preference react-native-device-info @d11/react-native-fast-image react-native-safe-area-context react-native-swipe-list-view
+  yarn add @react-native-firebase/app @react-native-firebase/messaging react-native-default-preference react-native-device-info
 
   # using npm
-  npm install @react-native-firebase/app @react-native-firebase/messaging react-native-default-preference react-native-device-info @d11/react-native-fast-image react-native-safe-area-context react-native-swipe-list-view
+  npm install @react-native-firebase/app @react-native-firebase/messaging react-native-default-preference react-native-device-info
+  ```
+
+- Add the optional peerDependencies for the parts of this package you use:
+
+  | Package | Needed for |
+  | --- | --- |
+  | `@d11/react-native-fast-image` | the ads components (`rtcp-react-native/RTCPAds`) and the inbox notification view (`rtcp-react-native/RTCPInboxNotification`) |
+  | `react-native-safe-area-context` | the inbox notification view (`rtcp-react-native/RTCPInboxNotification`) |
+  | `react-native-swipe-list-view` | the inbox list (`rtcp-react-native/RTCPInboxList`) |
+
+  ```sh
+  yarn add @d11/react-native-fast-image react-native-safe-area-context react-native-swipe-list-view
   ```
 
 - Set up your app for use with Google Firebase Cloud Messaging. See the [official documentation of the React Native Firebase SDK](https://rnfirebase.io) on how to do this.
