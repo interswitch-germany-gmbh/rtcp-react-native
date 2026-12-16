@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1.0 / 2026-12-16
+
+* migrate the ads components to typescript
+* fix use_frameworks! issue with NotifeeExtensionHelper.h
+
 ## 3.0.2 / 2026-09-14
 
 * fix(ios): include notifee iOS source files in package files pattern
