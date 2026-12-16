@@ -13,6 +13,6 @@
     "isolatedModules": true,
     "skipLibCheck": true
   },
-  "include": ["RTCP.ts", "RTCPApi.ts", "RTCPEvents.ts", "RTCPInbox.ts", "RTCPInboxList.tsx", "RTCPInboxNotification.tsx", "styles.ts"],
+  "include": ["RTCP.ts", "RTCPApi.ts", "RTCPEvents.ts", "RTCPInbox.ts", "RTCPInboxList.tsx", "RTCPInboxNotification.tsx", "RTCPAds.tsx", "styles.ts"],
   "exclude": ["notifee-bundle.ts", "notifee", "dist", "node_modules", "examples"]
 }

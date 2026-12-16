@@ -25,8 +25,8 @@ declare class RTCPApi {
     deleteNotification(hardware_id: string, push_id: string): Promise<boolean>;
     deleteAllNotifications(hardware_id: string): Promise<boolean>;
     _statustextToJSONPayload(adData: any): any;
-    getAdForZone(zone_id: number): Promise<{}>;
-    getAllAdsForZone(zone_id: number): Promise<any[]>;
+    getAdForZone(zone_id: number | string): Promise<{}>;
+    getAllAdsForZone(zone_id: number | string): Promise<any[]>;
 }
 declare const _default: RTCPApi;
 export default _default;

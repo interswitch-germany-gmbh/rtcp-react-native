@@ -37,6 +37,11 @@
       "types": "./dist/RTCPInboxNotification.d.ts",
       "require": "./dist/RTCPInboxNotification.js",
       "import": "./dist/RTCPInboxNotification.js"
+    },
+    "./RTCPAds": {
+      "types": "./dist/RTCPAds.d.ts",
+      "require": "./dist/RTCPAds.js",
+      "import": "./dist/RTCPAds.js"
     }
   },
   "scripts": {
@@ -49,12 +54,26 @@
   "repository": "https://github.com/interswitch-germany-gmbh/rtcp-react-native",
   "license": "MIT",
   "peerDependencies": {
+    "@d11/react-native-fast-image": "*",
     "@react-native-firebase/app": ">= 17",
     "@react-native-firebase/messaging": ">= 17",
     "react": ">= 19",
     "react-native": ">= 0.80",
     "react-native-default-preference": ">= 1.4.4",
-    "react-native-device-info": ">= 12"
+    "react-native-device-info": ">= 12",
+    "react-native-safe-area-context": "*",
+    "react-native-swipe-list-view": "*"
+  },
+  "peerDependenciesMeta": {
+    "@d11/react-native-fast-image": {
+      "optional": true
+    },
+    "react-native-safe-area-context": {
+      "optional": true
+    },
+    "react-native-swipe-list-view": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@d11/react-native-fast-image": "^8.13.0",
