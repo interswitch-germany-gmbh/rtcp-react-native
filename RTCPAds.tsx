@@ -37,25 +37,26 @@ export interface RTCPAdImageBaseProps {
     touchableProps?: TouchableOpacityProps;
 }
 
-export interface RTCPAdImageProps extends RTCPAdImageBaseProps {
+export interface RTCPAdImageProps<T extends RTCPAd = RTCPAd> extends RTCPAdImageBaseProps {
     zoneId: number | string;
-    onLoad?: (ad: RTCPAd) => void;
+    onLoad?: (ad: T) => void;
 }
 
-export interface RTCPAdsCarouselProps extends Partial<FlatListProps<RTCPAd>> {
+/** `T` is the ad type your app uses; it defaults to `RTCPAd` and is inferred from `renderItem` / `onLoad`. */
+export interface RTCPAdsCarouselProps<T extends RTCPAd = RTCPAd> extends Partial<FlatListProps<T>> {
     zoneId: number | string;
-    onLoad?: (ads: RTCPAd[]) => void;
+    onLoad?: (ads: T[]) => void;
     styles?: AdStyles;
     /** Props passed to every `RTCPAdImageBase` of the carousel. */
     itemProps?: Partial<RTCPAdImageBaseProps>;
     hideIndicatorDots?: boolean;
 }
 
-export class RTCPAdImage extends Component<RTCPAdImageProps, { adJson: RTCPAd }> {
-    state = { adJson: {} as RTCPAd };
+export class RTCPAdImage<T extends RTCPAd = RTCPAd> extends Component<RTCPAdImageProps<T>, { adJson: T }> {
+    state = { adJson: {} as T };
 
     async componentDidMount() {
-        const adJson = (await RTCPApi.getAdForZone(this.props.zoneId)) as RTCPAd;
+        const adJson = (await RTCPApi.getAdForZone(this.props.zoneId)) as T;
         this.setState({ adJson });
         this.props.onLoad?.(adJson);
     }
@@ -70,14 +71,14 @@ export class RTCPAdImage extends Component<RTCPAdImageProps, { adJson: RTCPAd }>
     }
 }
 
-export class RTCPAdsCarousel extends Component<RTCPAdsCarouselProps, { adsJson: RTCPAd[]; currentSlide: number }> {
+export class RTCPAdsCarousel<T extends RTCPAd = RTCPAd> extends Component<RTCPAdsCarouselProps<T>, { adsJson: T[]; currentSlide: number }> {
     state = {
-        adsJson: [] as RTCPAd[],
+        adsJson: [] as T[],
         currentSlide: 0,
     };
 
     async componentDidMount() {
-        const adsJson = (await RTCPApi.getAllAdsForZone(this.props.zoneId)) as unknown as RTCPAd[];
+        const adsJson = (await RTCPApi.getAllAdsForZone(this.props.zoneId)) as unknown as T[];
         this.setState({ adsJson });
         this.props.onLoad?.(adsJson);
     }

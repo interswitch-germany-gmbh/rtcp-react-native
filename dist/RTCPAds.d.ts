@@ -20,33 +20,34 @@ export interface RTCPAdImageBaseProps {
     imageProps?: Record<string, any>;
     touchableProps?: TouchableOpacityProps;
 }
-export interface RTCPAdImageProps extends RTCPAdImageBaseProps {
+export interface RTCPAdImageProps<T extends RTCPAd = RTCPAd> extends RTCPAdImageBaseProps {
     zoneId: number | string;
-    onLoad?: (ad: RTCPAd) => void;
+    onLoad?: (ad: T) => void;
 }
-export interface RTCPAdsCarouselProps extends Partial<FlatListProps<RTCPAd>> {
+/** `T` is the ad type your app uses; it defaults to `RTCPAd` and is inferred from `renderItem` / `onLoad`. */
+export interface RTCPAdsCarouselProps<T extends RTCPAd = RTCPAd> extends Partial<FlatListProps<T>> {
     zoneId: number | string;
-    onLoad?: (ads: RTCPAd[]) => void;
+    onLoad?: (ads: T[]) => void;
     styles?: AdStyles;
     /** Props passed to every `RTCPAdImageBase` of the carousel. */
     itemProps?: Partial<RTCPAdImageBaseProps>;
     hideIndicatorDots?: boolean;
 }
-export declare class RTCPAdImage extends Component<RTCPAdImageProps, {
-    adJson: RTCPAd;
+export declare class RTCPAdImage<T extends RTCPAd = RTCPAd> extends Component<RTCPAdImageProps<T>, {
+    adJson: T;
 }> {
     state: {
-        adJson: RTCPAd;
+        adJson: T;
     };
     componentDidMount(): Promise<void>;
     render(): import("react/jsx-runtime").JSX.Element;
 }
-export declare class RTCPAdsCarousel extends Component<RTCPAdsCarouselProps, {
-    adsJson: RTCPAd[];
+export declare class RTCPAdsCarousel<T extends RTCPAd = RTCPAd> extends Component<RTCPAdsCarouselProps<T>, {
+    adsJson: T[];
     currentSlide: number;
 }> {
     state: {
-        adsJson: RTCPAd[];
+        adsJson: T[];
         currentSlide: number;
     };
     componentDidMount(): Promise<void>;
