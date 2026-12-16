@@ -9,7 +9,9 @@ import DefaultPreference from "react-native-default-preference";
 
 import { DeviceEventEmitter, PermissionsAndroid } from 'react-native';
 
-import { version as SDK_VERSION } from "./package.json";
+// Intentionally "../": this file is compiled to dist/, where "../package.json" is the package root's package.json.
+// @ts-ignore
+import { version as SDK_VERSION } from "../package.json";
 
 export * from './notifee';
 export { default as notifee } from './notifee';
