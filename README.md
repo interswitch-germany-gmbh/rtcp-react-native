@@ -824,6 +824,9 @@ In addition to everything from `SwipeListView` and `FlatList`, the following pro
 - **`zoneId`** *`(Number) - mandatory`*  
   ID of the adserver zone to load images for
 
+- **`params`** *`(Object), default: undefined`*  
+  Additional key-value pairs appended to the ad server query for delivery filters, e.g. `params={{ version: '2.3.5' }}`.
+
 - **`styles`** *`(Object)`*  
   Allows to provide styles that are applied to the items within `RTCPAdImage`. See `adDefaultStyles` in [`styles.js`](styles.js) for available and default styles.
 
@@ -839,6 +842,9 @@ This component is based on a `FlatList` with `RTCPAdImage`s as horizontal items.
 
 - **`zoneId`** *`(Number) - mandatory`*  
   ID of the adserver zone to load images for
+
+- **`params`** *`(Object), default: undefined`*  
+  Additional key-value pairs appended to the ad server query for delivery filters, e.g. `params={{ version: '2.3.5' }}`.
 
 - **`styles`** *`(Object)`*  
   Allows to provide styles that are applied to the items within `RTCPAdsCarousel`. See `adDefaultStyles` in [`styles.js`](styles.js) for available and default styles.

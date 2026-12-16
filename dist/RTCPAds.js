@@ -7,7 +7,7 @@ import { adDefaultStyles } from "./styles";
 export class RTCPAdImage extends Component {
     state = { adJson: {} };
     async componentDidMount() {
-        const adJson = (await RTCPApi.getAdForZone(this.props.zoneId));
+        const adJson = (await RTCPApi.getAdForZone(this.props.zoneId, this.props.params));
         this.setState({ adJson });
         this.props.onLoad?.(adJson);
     }
@@ -21,7 +21,7 @@ export class RTCPAdsCarousel extends Component {
         currentSlide: 0,
     };
     async componentDidMount() {
-        const adsJson = (await RTCPApi.getAllAdsForZone(this.props.zoneId));
+        const adsJson = (await RTCPApi.getAllAdsForZone(this.props.zoneId, this.props.params));
         this.setState({ adsJson });
         this.props.onLoad?.(adsJson);
     }

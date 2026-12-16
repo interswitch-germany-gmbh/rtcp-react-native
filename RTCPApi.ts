@@ -167,11 +167,11 @@ class RTCPApi {
         return adData;
     }
 
-    async getAdForZone(zone_id: number | string): Promise<{}> {
+    async getAdForZone(zone_id: number | string, params: Record<string, string | number | boolean> = {}): Promise<{}> {
         if (!zone_id) return {};
         try {
             this.log('Getting Ad image data from server for zone ' + zone_id);
-            const response = await fetch(this.baseUrl + "ads/ajson.php?zoneid=" + zone_id);
+            const response = await fetch(this.baseUrl + "ads/ajson.php?" + Object.entries({ ...params, zoneid: zone_id }).map(([k, v]) => encodeURIComponent(k) + "=" + encodeURIComponent(String(v))).join("&"));
             let res = await response.json();
             if (!response.ok) {
                 throw new Error("Received non-ok response from RTCP");
@@ -183,11 +183,11 @@ class RTCPApi {
         }
     }
 
-    async getAllAdsForZone(zone_id: number | string): Promise<any[]> {
+    async getAllAdsForZone(zone_id: number | string, params: Record<string, string | number | boolean> = {}): Promise<any[]> {
         if (!zone_id) return [];
         try {
             this.log('Getting Ad images data from server for zone ' + zone_id);
-            const response = await fetch(this.baseUrl + "ads/ajson_all.php?zoneid=" + zone_id);
+            const response = await fetch(this.baseUrl + "ads/ajson_all.php?" + Object.entries({ ...params, zoneid: zone_id }).map(([k, v]) => encodeURIComponent(k) + "=" + encodeURIComponent(String(v))).join("&"));
             let res = await response.json();
             if (!response.ok) {
                 throw new Error("Received non-ok response from RTCP");

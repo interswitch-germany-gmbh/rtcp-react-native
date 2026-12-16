@@ -39,12 +39,14 @@ export interface RTCPAdImageBaseProps {
 
 export interface RTCPAdImageProps<T extends RTCPAd = RTCPAd> extends RTCPAdImageBaseProps {
     zoneId: number | string;
+    params?: Record<string, string | number | boolean>;
     onLoad?: (ad: T) => void;
 }
 
 /** `T` is the ad type your app uses; it defaults to `RTCPAd` and is inferred from `renderItem` / `onLoad`. */
 export interface RTCPAdsCarouselProps<T extends RTCPAd = RTCPAd> extends Partial<FlatListProps<T>> {
     zoneId: number | string;
+    params?: Record<string, string | number | boolean>;
     onLoad?: (ads: T[]) => void;
     styles?: AdStyles;
     /** Props passed to every `RTCPAdImageBase` of the carousel. */
@@ -56,7 +58,7 @@ export class RTCPAdImage<T extends RTCPAd = RTCPAd> extends Component<RTCPAdImag
     state = { adJson: {} as T };
 
     async componentDidMount() {
-        const adJson = (await RTCPApi.getAdForZone(this.props.zoneId)) as T;
+        const adJson = (await RTCPApi.getAdForZone(this.props.zoneId, this.props.params)) as T;
         this.setState({ adJson });
         this.props.onLoad?.(adJson);
     }
@@ -78,7 +80,7 @@ export class RTCPAdsCarousel<T extends RTCPAd = RTCPAd> extends Component<RTCPAd
     };
 
     async componentDidMount() {
-        const adsJson = (await RTCPApi.getAllAdsForZone(this.props.zoneId)) as unknown as T[];
+        const adsJson = (await RTCPApi.getAllAdsForZone(this.props.zoneId, this.props.params)) as unknown as T[];
         this.setState({ adsJson });
         this.props.onLoad?.(adsJson);
     }
